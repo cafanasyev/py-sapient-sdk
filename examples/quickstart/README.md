@@ -11,7 +11,7 @@ project, not part of the SDK's own package.
 cp -r examples/quickstart my-sapient-node
 cd my-sapient-node
 cp .env.example .env
-# edit .env: FUSION_NODE_HOST, FUSION_NODE_PORT, FUSION_NODE_DESTINATION_ID
+# edit .env: FUSION_NODE_HOST, FUSION_NODE_PORT
 uv sync
 uv run python main.py
 ```

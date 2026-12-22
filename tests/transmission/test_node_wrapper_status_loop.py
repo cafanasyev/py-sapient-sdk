@@ -36,7 +36,6 @@ async def test_status_reports_are_sent_periodically() -> None:
     node.set_online(True)
     dispatcher = FakeDispatcher()
     config = NodeDispatcherConfig.defaults(
-        destination_id=random_uuid(),
         connection_loss_detection_delay=timedelta(milliseconds=10),
     ).model_copy(
         update={
@@ -64,7 +63,6 @@ async def test_epoch_mismatch_triggers_reregistration() -> None:
     node.set_online(True)
     dispatcher = FakeDispatcher()
     config = NodeDispatcherConfig.defaults(
-        destination_id=random_uuid(),
         connection_loss_detection_delay=timedelta(milliseconds=10),
     ).model_copy(
         update={

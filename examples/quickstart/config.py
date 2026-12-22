@@ -89,8 +89,6 @@ def build_socket_client() -> ClientSettings:
 def build_dispatcher_config(
     connection_loss_detection_delay: timedelta,
 ) -> NodeDispatcherConfig:
-    destination_id = os.environ["FUSION_NODE_DESTINATION_ID"]
     return NodeDispatcherConfig.defaults(
-        destination_id=destination_id,
         connection_loss_detection_delay=connection_loss_detection_delay,
     )

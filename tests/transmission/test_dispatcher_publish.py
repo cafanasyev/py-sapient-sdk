@@ -22,7 +22,6 @@ _INFO_UNCHANGED = status_report_pb2.StatusReport.Info.INFO_UNCHANGED
 
 def _config() -> NodeDispatcherConfig:
     return NodeDispatcherConfig.defaults(
-        destination_id=random_uuid(),
         connection_loss_detection_delay=timedelta(milliseconds=10),
     )
 
@@ -47,17 +46,6 @@ async def test_publish_accepts_uuid_node_id_and_stringifies_it_on_the_wire() -> 
     sent = await dispatcher.publish(make_registration(), node_id, timedelta(seconds=1))
 
     assert sent.node_id == str(node_id)
-
-
-async def test_publish_sets_destination_id_to_the_configured_fusion_node() -> None:
-    config = _config()
-    client = FakeClient()
-    dispatcher = DefaultNodeDispatcher(client=client, config=config)
-    node_id = uuid.uuid4()
-
-    sent = await dispatcher.publish(make_registration(), node_id, timedelta(seconds=1))
-
-    assert sent.destination_id == config.destination_id
 
 
 async def test_goodbye_does_not_pollute_the_dedup_baseline() -> None:
