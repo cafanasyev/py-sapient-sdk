@@ -88,6 +88,7 @@ class DefaultNodeDispatcher(NodeDispatcher):
         default_factory=dict
     )
     _inbound_messages_task: asyncio.Task[None] | None = PrivateAttr(default=None)
+    _destination_id: uuid.UUID | None = PrivateAttr(default=None)
 
     def model_post_init(self, __context: object) -> None:
         self.client.add_state_change_listener(self._on_client_state_change)
@@ -130,6 +131,8 @@ class DefaultNodeDispatcher(NodeDispatcher):
 
         match message:
             case SapientMessage(registration_ack=RegistrationAck() as ack):
+                self._destination_id = message.node_id
+                logger.debug("destination_id set to %s", self._destination_id)
                 if node_wrapper is not None:
                     await self._handle_registration_ack(ack, node_wrapper)
             case SapientMessage(alert_ack=AlertAck() as ack):
@@ -278,13 +281,12 @@ class DefaultNodeDispatcher(NodeDispatcher):
         timeout: timedelta,
     ) -> SapientMessage:
         now = datetime.now(UTC)
-        destination_id = self.config.destination_id
+        destination_id = self._destination_id
         node_id_str = str(node_id)
         match msg:
             case Registration():
                 envelope = SapientMessage(
                     node_id=node_id_str,
-                    destination_id=destination_id,
                     timestamp=now,
                     registration=msg,
                 )

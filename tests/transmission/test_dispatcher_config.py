@@ -6,12 +6,10 @@ import pytest
 from pydantic import ValidationError
 
 from sapient_sdk.transmission.dispatcher_config import NodeDispatcherConfig
-from tests.fixtures import random_uuid
 
 
 def test_defaults_factory_fills_in_standard_intervals() -> None:
     config = NodeDispatcherConfig.defaults(
-        destination_id=random_uuid(),
         connection_loss_detection_delay=timedelta(seconds=12),
     )
     assert config.online_check_interval == timedelta(seconds=5)
@@ -24,12 +22,4 @@ def test_defaults_factory_fills_in_standard_intervals() -> None:
 
 def test_connection_loss_detection_delay_has_no_default() -> None:
     with pytest.raises(ValidationError):
-        NodeDispatcherConfig(destination_id=random_uuid())  # type: ignore[call-arg]
-
-
-def test_destination_id_must_be_a_valid_uuid() -> None:
-    with pytest.raises(ValidationError):
-        NodeDispatcherConfig(
-            destination_id="not-a-uuid",
-            connection_loss_detection_delay=timedelta(seconds=1),
-        )
+        NodeDispatcherConfig()  # type: ignore[call-arg]
